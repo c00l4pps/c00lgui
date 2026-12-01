@@ -1,0 +1,7 @@
+[project]
+name = "c00lgui"
+version = "0.1.0"
+description = "The base for implementing c00lgui-inspired application"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
