@@ -1,16 +1,16 @@
 from pathlib import Path
 import sys
 
-from PySide6.QtCore import QFile, QIODevice, QResource
+from PySide6.QtCore import QFile, QIODevice
 from PySide6.QtGui import QIcon
 from PySide6.QtUiTools import QUiLoader
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QWidget
+
 
 root_dir = Path(__file__).parent
 
-def main(args: list[str]):
-    app = QApplication(args)
 
+def load_ui() -> QWidget:
     ui_file_name = 'mainwindow.ui'
     ui_file = QFile(Path(root_dir, 'ui', ui_file_name))
 
@@ -24,11 +24,23 @@ def main(args: list[str]):
     if not window:
         raise RuntimeError(f'Cannot load UI from {ui_file_name}: {loader.errorString()}')
 
-    window.setWindowTitle('c00lgui')
+    return window
 
+
+def setup_main_window(window: QWidget) -> None:
     app_icon_path = str(Path(root_dir, 'ui', 'app-icon.png'))
+
+    window.setWindowTitle('c00lgui')
     window.setWindowIcon(QIcon(app_icon_path))
 
+
+def main(args: list[str]) -> None:
+    app = QApplication(args)
+    app.setStyle('Fusion')
+
+    window = load_ui()
+    setup_main_window(window)
+    
     window.show()
 
     sys.exit(app.exec())
